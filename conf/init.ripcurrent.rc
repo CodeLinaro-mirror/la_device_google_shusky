@@ -4,6 +4,11 @@ import /vendor/etc/init/hw/init.zuma.rc
 on init && property:ro.vendor.factory=1
     import /vendor/etc/init/hw/init.factory.rc
 
+on init
+    # NFC streset tool name
+    setprop persist.vendor.nfc.streset libstreset23
+    setprop persist.vendor.se.streset libstreset23
+
 on early-boot
     # Wait for insmod_sh to finish all common modules
     wait_for_prop vendor.common.modules.ready 1
@@ -19,10 +24,6 @@ service insmod_sh_ripcurrent /vendor/bin/insmod.sh /vendor/etc/init.insmod.${ro.
 on property:vendor.mfgapi.touchpanel.permission=1
     chmod 0600 /sys/devices/virtual/sec/tsp/cmd
     chown system system /sys/devices/virtual/sec/tsp/cmd
-
-# Fingerprint
-on property:ro.vendor.trusty.storage.fs_ready=1
-    exec_background - system shell -- /vendor/bin/trusty_apploader /vendor/firmware/g7.app
 
 # Overrides fingerprint antispoof if following persist sysprops are set
 on boot && property:ro.build.type=userdebug && \
