@@ -26,7 +26,7 @@ DEVICE_PACKAGE_OVERLAYS += device/google/shusky/shiba/overlay
 
 include device/google/shusky/audio/shiba/audio-tables.mk
 include device/google/zuma/device-shipping-common.mk
-include device/google/shusky/vibrator/cs40l26/device-shusky.mk
+include hardware/google/pixel/vibrator/cs40l26/device.mk
 include device/google/gs-common/bcmbt/bluetooth.mk
 include device/google/gs-common/touch/gti/gti.mk
 
@@ -146,12 +146,15 @@ PRODUCT_PRODUCT_PROPERTIES += \
 	bluetooth.profile.hap.client.enabled=true \
 	bluetooth.profile.mcp.server.enabled=true \
 	bluetooth.profile.ccp.server.enabled=true \
-	bluetooth.profile.vcp.controller.enabled=true
+	bluetooth.profile.vcp.controller.enabled=true \
+	bluetooth.profile.bap.broadcast.assist.enabled=true \
+	bluetooth.profile.bap.broadcast.source.enabled=true
 
 # Bluetooth LE Audio enable hardware offloading
 PRODUCT_PRODUCT_PROPERTIES += \
 	ro.bluetooth.leaudio_offload.supported=true \
-	persist.bluetooth.leaudio_offload.disabled=false
+	persist.bluetooth.leaudio_offload.disabled=false \
+	ro.bluetooth.leaudio_broadcast_switcher.supported=true
 
 # Bluetooth LE Auido offload capabilities setting
 PRODUCT_COPY_FILES += \
@@ -193,7 +196,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # PowerStats HAL
 PRODUCT_SOONG_NAMESPACES += \
-    device/google/shusky/powerstats/shiba
+    device/google/shusky/powerstats/shiba \
+    device/google/shusky
 
 # WiFi Overlay
 PRODUCT_PACKAGES += \
@@ -265,3 +269,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
 # PKVM Memory Reclaim
 PRODUCT_VENDOR_PROPERTIES += \
     hypervisor.memory_reclaim.supported=1
+
+# SKU specific RROs
+PRODUCT_PACKAGES += \
+    SettingsOverlayGZPF0
+
+# Window Extensions
+$(call inherit-product, $(SRC_TARGET_DIR)/product/window_extensions.mk)

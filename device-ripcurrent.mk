@@ -25,7 +25,7 @@ $(call inherit-product-if-exists, vendor/qorvo/uwb/qm35-hal/Device.mk)
 
 include device/google/shusky/audio/ripcurrent/audio-tables.mk
 include device/google/zuma/device-shipping-common.mk
-include device/google/shusky/vibrator/cs40l26/device-stereo-shusky.mk
+include hardware/google/pixel/vibrator/cs40l26/device-stereo.mk
 include device/google/gs-common/bcmbt/bluetooth.mk
 include device/google/gs-common/touch/stm/stm20.mk
 
@@ -33,6 +33,9 @@ include device/google/gs-common/touch/stm/stm20.mk
 $(call soong_config_set,lyric,camera_hardware,ripcurrent)
 $(call soong_config_set,lyric,tuning_product,ripcurrent)
 $(call soong_config_set,google3a_config,target_device,ripcurrent)
+
+# display
+DEVICE_PACKAGE_OVERLAYS += device/google/shusky/ripcurrent/overlay
 
 # Init files
 PRODUCT_COPY_FILES += \
@@ -148,12 +151,15 @@ PRODUCT_PRODUCT_PROPERTIES += \
 	bluetooth.profile.hap.client.enabled=true \
 	bluetooth.profile.mcp.server.enabled=true \
 	bluetooth.profile.ccp.server.enabled=true \
-	bluetooth.profile.vcp.controller.enabled=true
+	bluetooth.profile.vcp.controller.enabled=true \
+	bluetooth.profile.bap.broadcast.assist.enabled=true \
+	bluetooth.profile.bap.broadcast.source.enabled=true
 
 # Bluetooth LE Audio enable hardware offloading
 PRODUCT_PRODUCT_PROPERTIES += \
 	ro.bluetooth.leaudio_offload.supported=true \
-	persist.bluetooth.leaudio_offload.disabled=false
+	persist.bluetooth.leaudio_offload.disabled=false \
+	ro.bluetooth.leaudio_broadcast_switcher.supported=true
 
 # Bluetooth LE Auido offload capabilities setting
 PRODUCT_COPY_FILES += \
@@ -220,15 +226,6 @@ endif
 PRODUCT_VENDOR_PROPERTIES += \
 	vendor.zram.size=3g \
 	persist.device_config.configuration.disable_rescue_party=true
-
-# Fingerprint HAL
-GOODIX_CONFIG_BUILD_VERSION := g7_trusty
-include device/google/gs101/fingerprint/udfps_common.mk
-ifeq ($(filter factory%, $(TARGET_PRODUCT)),)
-include device/google/gs101/fingerprint/udfps_shipping.mk
-else
-include device/google/gs101/fingerprint/udfps_factory.mk
-endif
 
 PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.udfps.als_feed_forward_supported=true \

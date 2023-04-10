@@ -48,8 +48,8 @@
        LtoSyncThresholdDays="1"
 
        GnssYearOfHardware="2020"
-       CpGuardTimeSec="1"
-       CpLppGuardTimeSec="1"
+       CpGuardTimeSec="2"
+       CpLppGuardTimeSec="2"
        IgnoreInjectedSystemTime="true"
 
        AttributionAppPkgName="com.google.android.carrierlocation"
@@ -86,6 +86,9 @@
        PowerMode="3"
        MinGpsWeekNumber="2216"
        OnChipAccMask="50"
+
+       EnableB1C="false"
+       EnableCoex="true"
   />
 
   <gll_features

@@ -7,6 +7,11 @@ on early-init && property:ro.product.name=shiba_fullmte
 on init && property:ro.vendor.factory=1
     import /vendor/etc/init/hw/init.factory.rc
 
+on init
+    # NFC streset tool name
+    setprop persist.vendor.nfc.streset libstreset23
+    setprop persist.vendor.se.streset libstreset23
+
 on early-boot
     # Wait for insmod_sh to finish all common modules
     wait_for_prop vendor.common.modules.ready 1
@@ -22,24 +27,6 @@ service insmod_sh_shiba /vendor/bin/insmod.sh /vendor/etc/init.insmod.${ro.hardw
 on property:vendor.mfgapi.touchpanel.permission=1
     chmod 0600 /sys/devices/virtual/sec/tsp/cmd
     chown system system /sys/devices/virtual/sec/tsp/cmd
-
-# Fingerprint
-on property:ro.vendor.trusty.storage.fs_ready=1
-    chown system system /dev/goodix_fp
-    exec_background - system shell -- /vendor/bin/trusty_apploader /vendor/firmware/g7.app
-
-# Overrides fingerprint antispoof if following persist sysprops are set
-on boot && property:ro.build.type=userdebug && \
-           property:persist.vendor.fingerprint.disable.fake.override=0
-    setprop vendor.fingerprint.disable.fake ${persist.vendor.fingerprint.disable.fake.override}
-
-on boot && property:ro.build.type=userdebug && \
-           property:persist.vendor.fingerprint.disable.fake.override=1
-    setprop vendor.fingerprint.disable.fake ${persist.vendor.fingerprint.disable.fake.override}
-
-on boot && property:ro.build.type=userdebug && \
-           property:persist.vendor.fingerprint.disable.fake.override=100
-    setprop vendor.fingerprint.disable.fake ${persist.vendor.fingerprint.disable.fake.override}
 
 # WiFi
 on post-fs-data
@@ -63,3 +50,44 @@ on property:persist.vendor.touch_sensitivity_mode=0 && property:sys.boot_complet
 
 on property:persist.vendor.touch_sensitivity_mode=1 && property:sys.boot_completed=1
     write /sys/devices/virtual/goog_touch_interface/gti.0/screen_protector_mode_enabled 1
+
+# Haptics
+on property:vendor.all.modules.ready=1
+    mkdir /mnt/vendor/persist/haptics 0770 system system
+    chmod 770 /mnt/vendor/persist/haptics
+    chmod 440 /mnt/vendor/persist/haptics/cs40l26.cal
+    chown system system /mnt/vendor/persist/haptics
+    chown system system /mnt/vendor/persist/haptics/cs40l26.cal
+
+    chown system system /sys/bus/i2c/devices/6-0043/calibration/f0_stored
+    chown system system /sys/bus/i2c/devices/5-0043/calibration/f0_stored
+    chown system system /sys/bus/i2c/devices/4-0043/calibration/f0_stored
+    chown system system /sys/bus/i2c/devices/6-0043/calibration/q_stored
+    chown system system /sys/bus/i2c/devices/5-0043/calibration/q_stored
+    chown system system /sys/bus/i2c/devices/4-0043/calibration/q_stored
+    chown system system /sys/bus/i2c/devices/6-0043/calibration/redc_stored
+    chown system system /sys/bus/i2c/devices/5-0043/calibration/redc_stored
+    chown system system /sys/bus/i2c/devices/4-0043/calibration/redc_stored
+    chown system system /sys/bus/i2c/devices/6-0043/default/vibe_state
+    chown system system /sys/bus/i2c/devices/5-0043/default/vibe_state
+    chown system system /sys/bus/i2c/devices/4-0043/default/vibe_state
+    chown system system /sys/bus/i2c/devices/6-0043/default/num_waves
+    chown system system /sys/bus/i2c/devices/5-0043/default/num_waves
+    chown system system /sys/bus/i2c/devices/4-0043/default/num_waves
+    chown system system /sys/bus/i2c/devices/6-0043/default/f0_offset
+    chown system system /sys/bus/i2c/devices/5-0043/default/f0_offset
+    chown system system /sys/bus/i2c/devices/4-0043/default/f0_offset
+    chown system system /sys/bus/i2c/devices/6-0043/default/owt_free_space
+    chown system system /sys/bus/i2c/devices/5-0043/default/owt_free_space
+    chown system system /sys/bus/i2c/devices/4-0043/default/owt_free_space
+    chown system system /sys/bus/i2c/devices/6-0043/default/f0_comp_enable
+    chown system system /sys/bus/i2c/devices/5-0043/default/f0_comp_enable
+    chown system system /sys/bus/i2c/devices/4-0043/default/f0_comp_enable
+    chown system system /sys/bus/i2c/devices/6-0043/default/redc_comp_enable
+    chown system system /sys/bus/i2c/devices/5-0043/default/redc_comp_enable
+    chown system system /sys/bus/i2c/devices/4-0043/default/redc_comp_enable
+    chown system system /sys/bus/i2c/devices/6-0043/default/delay_before_stop_playback_us
+    chown system system /sys/bus/i2c/devices/5-0043/default/delay_before_stop_playback_us
+    chown system system /sys/bus/i2c/devices/4-0043/default/delay_before_stop_playback_us
+
+    enable vendor.vibrator.cs40l26
