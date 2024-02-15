@@ -42,7 +42,7 @@
     <ctl name="TDM_0_TX Sample Rate" value="SR_48K" />
 
     <!-- Haptic setting -->
-    <ctl name="Haptics Streaming Source" value="ASP Rx"/>
+    <ctl name="Haptics Source" value="PCM"/>
     <ctl name="HAPTIC_RX Format" value="S32_LE"/>
     <ctl name="HAPTIC_RX SlotFmt" value="S32_LE"/>
     <ctl name="HAPTIC_RX Chan" value="Four"/>
@@ -687,6 +687,12 @@
         <ctl name="R Fast Use Case Switch Enable" value="1" /-->
     </path>
 
+    <path name="hdmi">
+    </path>
+
+    <path name="hdmi-post">
+    </path>
+
     <path name="voice-speaker">
         <ctl name="R Boost Peak Current Limit" value="3.50A"/>
         <ctl name="Boost Peak Current Limit" value="3.50A"/>
@@ -699,8 +705,8 @@
         <ctl name="Fast Use Case Switch Enable" value="1" />
         <ctl name="R Fast Use Case Delta File" value="fast_switch2.txt" />
         <ctl name="R Fast Use Case Switch Enable" value="1" />
-        <ctl name="Digital PCM Volume" value="801"/>
-        <ctl name="R Digital PCM Volume" value="801"/>
+        <ctl name="Digital PCM Volume" value="817"/>
+        <ctl name="R Digital PCM Volume" value="817"/>
     </path>
 
     <path name="voice-speaker-post">
