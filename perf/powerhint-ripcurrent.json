@@ -444,16 +444,6 @@
       "ResetOnInit": true
     },
     {
-      "Name": "SysGroupCfsSkipMask",
-      "Path": "/proc/vendor_sched/groups/sys/group_cfs_skip_mask",
-      "Values": [
-        "0x0",
-        "0x80"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
       "Name": "FGPreferIdle",
       "Path": "/proc/vendor_sched/groups/fg/prefer_idle",
       "Values": [
@@ -774,7 +764,7 @@
       "Values": [
         "50",
         "30",
-        "20",
+        "23",
         "18"
       ],
       "DefaultIndex": 0
@@ -1285,12 +1275,6 @@
       "Value": "0"
     },
     {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "SysGroupCfsSkipMask",
-      "Duration": 0,
-      "Value": "0x80"
-    },
-    {
       "PowerHint": "CAMERA_LAUNCH",
       "Node": "MemFreq",
       "Duration": 1000,
@@ -1756,7 +1740,7 @@
       "PowerHint": "CAMERA_STREAMING_HIGH",
       "Node": "PMU_MID_SPC_THRESHOLD",
       "Duration": 0,
-      "Value": "20"
+      "Value": "23"
     },
     {
       "PowerHint": "CAMERA_STREAMING_HIGH",
