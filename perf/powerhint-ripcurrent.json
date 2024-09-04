@@ -273,7 +273,7 @@
       "Path": "/proc/vendor_sched/cpu_skip_mask",
       "Values": [
         "0x0",
-        "0x80"
+        "0x100"
       ],
       "ResetOnInit": true
     },
@@ -301,7 +301,7 @@
       "Name": "CAMUClampBoost",
       "Path": "/proc/vendor_sched/groups/cam/uclamp_min",
       "Values": [
-        "765",
+        "720",
         "250",
         "0"
       ],
@@ -449,6 +449,15 @@
       "Values": [
         "0x1ff",
         "0xff"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "SysGroupCfsSkipMask",
+      "Path": "/proc/vendor_sched/groups/sys/group_cfs_skip_mask",
+      "Values": [
+        "0x0",
+        "0x100"
       ],
       "ResetOnInit": true
     },
@@ -1347,7 +1356,7 @@
       "PowerHint": "CAMERA_LAUNCH",
       "Node": "CAMUClampBoost",
       "Duration": 1000,
-      "Value": "765"
+      "Value": "720"
     },
     {
       "PowerHint": "CAMERA_LAUNCH",
@@ -1443,7 +1452,7 @@
       "PowerHint": "CAMERA_SHOT",
       "Node": "CAMUClampBoost",
       "Duration": 100,
-      "Value": "765"
+      "Value": "720"
     },
     {
       "PowerHint": "CAMERA_BACKEND_BOOST",
@@ -2447,18 +2456,6 @@
       "Node": "DisplayWakeup",
       "Duration": 50,
       "Value": "1"
-    },
-    {
-      "PowerHint": "THERMAL_FLASH_LED_REDUCE_CRITICAL",
-      "Node": "LimitFlashCurrent",
-      "Duration": 0,
-      "Value": "100"
-    },
-    {
-      "PowerHint": "THERMAL_FLASH_LED_REDUCE_NONE",
-      "Node": "LimitFlashCurrent",
-      "Duration": 0,
-      "Value": "1500"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
